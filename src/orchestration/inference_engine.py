@@ -4,7 +4,7 @@ import pandas as pd
 from src.layer1_data import DataLoader
 from src.layer2_graph import EntityResolver, GraphBuilder, GraphUtils
 from src.layer3_ml import GNNFraudDetector, LGBLeakagePredictor
-from src.layer4_explainability import SHAPExplainer, GraphExplainer, LGBExplainer
+from src.layer4_explainability import SHAPExplainer, GraphExplainer
 from src import config
 
 

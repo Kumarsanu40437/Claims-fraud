@@ -8,7 +8,7 @@ export default function ClaimDetails({ analysis }) {
 
       <div className="info-grid">
         <div className="info-card">
-          <h4>📋 Basic Information</h4>
+          <h4>Basic Information</h4>
           <div className="info-row">
             <span>Claimant:</span>
             <strong>{analysis.claimant_name}</strong>
@@ -28,7 +28,7 @@ export default function ClaimDetails({ analysis }) {
         </div>
 
         <div className="info-card">
-          <h4>🏥 Provider Information</h4>
+          <h4>Provider Information</h4>
           <div className="info-row">
             <span>Provider:</span>
             <strong>{analysis.service_provider}</strong>
@@ -39,29 +39,29 @@ export default function ClaimDetails({ analysis }) {
           </div>
           <div className="info-row">
             <span>Fraud Ring:</span>
-            <strong>{analysis.fraud_ring_detected ? '⚠️ DETECTED' : '✓ NONE'}</strong>
+            <strong>{analysis.fraud_ring_detected ? 'DETECTED' : 'NONE'}</strong>
           </div>
         </div>
       </div>
 
       <div className="details-grid">
         <div className="detail-card">
-          <h3>🚨 Risk Indicators</h3>
+          <h3>Risk Indicators</h3>
           <ul>
-            {analysis.fraud_ring_detected && <li>🔗 Fraud ring pattern detected</li>}
-            {analysis.fraud_risk > 0.7 && <li>⚠️ High fraud probability</li>}
-            {analysis.fraud_risk > 0.4 && <li>⚠️ Suspicious claim relationships</li>}
+            {analysis.fraud_ring_detected && <li>Fraud ring pattern detected</li>}
+            {analysis.fraud_risk > 0.7 && <li>High fraud probability</li>}
+            {analysis.fraud_risk > 0.4 && <li>Suspicious claim relationships</li>}
             {analysis.related_claims?.length > 0 && (
-              <li>📌 {analysis.related_claims.length} related claims found</li>
+              <li>{analysis.related_claims.length} related claims found</li>
             )}
             {analysis.risk_factors && analysis.risk_factors.length > 0 && (
-              <li>🚩 {analysis.risk_factors.length} risk factors identified</li>
+              <li>{analysis.risk_factors.length} risk factors identified</li>
             )}
           </ul>
         </div>
 
         <div className="detail-card">
-          <h3>📊 Feature Importance (SHAP)</h3>
+          <h3>Feature Importance (SHAP)</h3>
           {analysis.shap_values ? (
             <div className="shap-values">
               {Object.entries(analysis.shap_values)
@@ -87,7 +87,7 @@ export default function ClaimDetails({ analysis }) {
 
       {analysis.related_claims && analysis.related_claims.length > 0 && (
         <div className="related-claims">
-          <h3>🔗 Related Claims in Ring</h3>
+          <h3>Related Claims in Ring</h3>
           <div className="claims-list">
             {analysis.related_claims.map((claim, idx) => (
               <div key={idx} className="claim-badge">{claim}</div>

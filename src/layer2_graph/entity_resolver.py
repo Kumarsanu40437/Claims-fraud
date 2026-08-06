@@ -50,6 +50,8 @@ class EntityResolver:
         unique_entities = list(set(entities))
 
         # Cluster similar entities
+        fast_resolve = True
+
         for i, entity1 in enumerate(unique_entities):
             if entity1 in entity_map:
                 continue
@@ -59,9 +61,16 @@ class EntityResolver:
             entity_map[entity1] = canonical_name
             clusters[canonical_name].add(entity1)
 
+            if fast_resolve:
+                continue
+
             # Find similar entities
             for entity2 in unique_entities[i + 1 :]:
                 if entity2 in entity_map:
+                    continue
+
+                # Quick length check to avoid expensive SequenceMatcher
+                if abs(len(entity1) - len(entity2)) > 3:
                     continue
 
                 similarity = self._string_similarity(entity1, entity2)

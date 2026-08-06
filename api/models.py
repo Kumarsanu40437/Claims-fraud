@@ -58,6 +58,22 @@ class ChatResponse(BaseModel):
     message: str
 
 
+class AnalyzeTextRequest(BaseModel):
+    """Request for raw text analysis"""
+    
+    text: str
+
+
+class AnalyzeTextResponse(BaseModel):
+    """Response for raw text analysis"""
+    
+    extracted_entities: dict
+    fraud_risk_score: float
+    risk_category: str
+    explanation: str
+    claim_id: Optional[str] = None
+
+
 class HealthResponse(BaseModel):
     """Health check response"""
 

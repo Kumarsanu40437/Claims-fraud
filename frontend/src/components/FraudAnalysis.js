@@ -32,7 +32,7 @@ export default function FraudAnalysis({ analysis }) {
         <div className="detail-item">
           <span className="label">Investigation:</span>
           <span className="value">
-            {analysis.investigation_status || (analysis.fraud_ring_detected ? '⚠️ Under Review' : '✓ Approved')}
+            {analysis.investigation_status || (analysis.fraud_ring_detected ? 'Under Review' : 'Approved')}
           </span>
         </div>
         <div className="detail-item">
@@ -50,7 +50,7 @@ export default function FraudAnalysis({ analysis }) {
         <ul className="risk-factors">
           {analysis.risk_factors && analysis.risk_factors.length > 0 ? (
             analysis.risk_factors.map((factor, idx) => (
-              <li key={idx}>📌 {factor}</li>
+              <li key={idx}>{factor}</li>
             ))
           ) : (
             <li>No significant risk factors detected</li>

@@ -12,7 +12,7 @@ except ImportError:
 class InvestigationAgent:
     """Gemini agent for interactive claim investigation"""
 
-    def __init__(self, api_key: Optional[str] = None):
+    def __init__(self, api_key: Optional[str] = None, graph_builder = None):
         if genai is None:
             raise ImportError("google-generativeai package not installed. Install with: pip install google-generativeai")
 
@@ -24,6 +24,7 @@ class InvestigationAgent:
         self.model = genai.GenerativeModel("gemini-flash-lite-latest")
         self.conversation_history = []
         self.investigation_data = {}
+        self.graph_builder = graph_builder
 
     def start_investigation(self, claim_data: dict) -> str:
         """Start investigation for a claim"""
@@ -123,6 +124,110 @@ Provide:
 
         response = self.model.generate_content(analysis_prompt)
         return response.text
+
+    def analyze_raw_text(self, text: str) -> dict:
+        """Analyze raw claim text and extract structured information and fraud risk."""
+        analysis_prompt = f"""You are an expert fraud investigator and data extractor.
+Analyze the following claim narrative or related text. Extract key entities and determine the fraud risk.
+
+Text to analyze:
+"{text}"
+
+Please provide your analysis in a valid JSON format with the following structure exactly (no markdown formatting, just raw JSON):
+{{
+  "extracted_entities": {{
+    "claimant": "Name if found, else null",
+    "doctor": "Name if found, else null",
+    "location": "Location if found, else null",
+    "vehicles": ["vehicle1", "vehicle2"],
+    "amount": "Numeric amount if found, else null"
+  }},
+  "fraud_risk_score": 0.0 to 100.0 (float),
+  "risk_category": "Low" or "Medium" or "High",
+  "explanation": "Brief explanation of why this risk score was given, highlighting any red flags or normal patterns."
+}}"""
+
+        response = self.model.generate_content(analysis_prompt)
+        response_text = response.text.strip()
+        
+        # Try to parse the JSON, handle potential markdown blocks
+        if response_text.startswith("```json"):
+            response_text = response_text[7:]
+        if response_text.startswith("```"):
+            response_text = response_text[3:]
+        if response_text.endswith("```"):
+            response_text = response_text[:-3]
+            
+        try:
+            result = json.loads(response_text.strip())
+            
+            # Cross-reference with Knowledge Graph (KG)
+            if self.graph_builder and isinstance(result, dict):
+                extracted = result.get("extracted_entities") or {}
+                if not isinstance(extracted, dict):
+                    extracted = {}
+                claimant_name = extracted.get("claimant")
+                doctor_name = extracted.get("doctor")
+                
+                flags = []
+                
+                # Check claimant in graph
+                if claimant_name:
+                    found_claimant = self._find_graph_entity(claimant_name, "claimant")
+                    if found_claimant:
+                        node_id, real_name = found_claimant
+                        rings = self.graph_builder.find_fraud_rings(node_id)
+                        if len(rings) > 1:
+                            flags.append(f"Claimant '{real_name}' is connected to a known fraud ring of size {len(rings)}.")
+                            result["fraud_risk_score"] = min(100.0, max(result.get("fraud_risk_score", 50.0), 85.0))
+                            result["risk_category"] = "High"
+                
+                # Check doctor in graph
+                if doctor_name:
+                    found_doctor = self._find_graph_entity(doctor_name, "doctor")
+                    if found_doctor:
+                        node_id, real_name = found_doctor
+                        neighbors = self.graph_builder.get_entity_neighbors(node_id)
+                        fraud_claims = [n for n, attrs in neighbors if attrs.get("is_fraud")]
+                        if len(fraud_claims) > 0:
+                            flags.append(f"Doctor '{real_name}' has treated claimants linked to {len(fraud_claims)} fraudulent claims.")
+                            result["fraud_risk_score"] = min(100.0, max(result.get("fraud_risk_score", 50.0), 75.0))
+                            result["risk_category"] = "High" if result.get("fraud_risk_score", 50.0) > 70.0 else "Medium"
+                        
+                if flags:
+                    explanation = result.get("explanation", "")
+                    if explanation is None:
+                        explanation = ""
+                    result["explanation"] = explanation + "\n\n[Knowledge Graph Match]: " + " ".join(flags)
+                    
+            return result
+        except json.JSONDecodeError as e:
+            # Fallback if Gemini didn't return valid JSON
+            return {
+                "extracted_entities": {
+                    "claimant": None,
+                    "doctor": None,
+                    "location": None,
+                    "vehicles": [],
+                    "amount": None
+                },
+                "fraud_risk_score": 50.0,
+                "risk_category": "Medium",
+                "explanation": f"Failed to parse AI response as JSON. Raw output: {response_text[:200]}..."
+            }
+
+    def _find_graph_entity(self, name: str, entity_type: str):
+        """Helper to look up a name in the knowledge graph nodes"""
+        if not self.graph_builder or not name:
+            return None
+            
+        graph = self.graph_builder.graph
+        for node, attrs in graph.nodes(data=True):
+            if attrs.get("type") == entity_type:
+                node_name = attrs.get("name", "")
+                if name.lower() in node_name.lower() or node_name.lower() in name.lower():
+                    return node, node_name
+        return None
 
     def get_conversation_history(self) -> list:
         """Get conversation history"""

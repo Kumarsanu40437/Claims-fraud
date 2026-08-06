@@ -9,7 +9,7 @@ const AIChatbot = () => {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "👋 Hello! I'm your AI Fraud Detection Assistant. I can help you analyze claims, explain fraud patterns, or answer common questions. How can I help?",
+      text: "Hello! I'm your AI Fraud Detection Assistant. I can help you analyze claims, explain fraud patterns, or answer common questions. How can I help?",
       sender: 'bot',
       timestamp: new Date()
     }
@@ -117,7 +117,7 @@ const AIChatbot = () => {
           setIsOpen(!isOpen);
         }
       }}>
-        <div className="chat-icon">💬</div>
+        <div className="chat-icon">Chat</div>
         <div className="chat-label">{isMinimized ? 'Open Chat' : 'AI Assistant'}</div>
       </div>
 
@@ -126,7 +126,7 @@ const AIChatbot = () => {
         <div className="chatbot-container">
           {/* Header */}
           <div className="chatbot-header">
-            <h3>🤖 AI Fraud Detection Assistant</h3>
+            <h3>AI Fraud Detection Assistant</h3>
             <div className="header-buttons">
               <button className="minimize-btn" onClick={() => setIsMinimized(true)}>−</button>
               <button className="close-btn" onClick={() => setIsOpen(false)}>✕</button>
@@ -138,7 +138,7 @@ const AIChatbot = () => {
             {messages.map(msg => (
               <div key={msg.id} className={`message ${msg.sender}`}>
                 <div className="message-avatar">
-                  {msg.sender === 'bot' ? '🤖' : '👤'}
+                  {msg.sender === 'bot' ? 'AI' : 'U'}
                 </div>
                 <div className="message-content">
                   <p>{msg.text}</p>
@@ -150,7 +150,7 @@ const AIChatbot = () => {
             ))}
             {isLoading && (
               <div className="message bot">
-                <div className="message-avatar">🤖</div>
+                <div className="message-avatar">AI</div>
                 <div className="message-content">
                   <div className="typing-indicator">
                     <span></span>

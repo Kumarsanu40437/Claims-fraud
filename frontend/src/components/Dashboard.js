@@ -79,33 +79,33 @@ function Dashboard({ claims, onSelectClaim }) {
 
   return (
     <div className="dashboard">
-      <h2>📊 Dashboard Overview</h2>
+      <h2>Dashboard Overview</h2>
 
       {/* Key Metrics */}
       <div className="metrics-grid">
         <MetricCard
           title="Total Claims"
           value={statistics.totalClaims}
-          icon="📋"
+          icon=""
           color="#667eea"
         />
         <MetricCard
           title="Fraud Detected"
           value={statistics.fraudClaims}
           subtitle={`${statistics.fraudPercentage}%`}
-          icon="⚠️"
+          icon=""
           color="#e74c3c"
         />
         <MetricCard
           title="Fraud Rings"
           value={statistics.ringsDetected}
-          icon="🔗"
+          icon=""
           color="#f39c12"
         />
         <MetricCard
           title="Avg Risk Score"
           value={statistics.avgRiskScore.toFixed(3)}
-          icon="📊"
+          icon=""
           color="#9b59b6"
         />
       </div>
@@ -114,7 +114,7 @@ function Dashboard({ claims, onSelectClaim }) {
       <div className="charts-grid">
         {/* Risk Distribution - Pie Chart */}
         <div className="chart-card">
-          <h3>🎯 Risk Distribution</h3>
+          <h3>Risk Distribution</h3>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -138,7 +138,7 @@ function Dashboard({ claims, onSelectClaim }) {
 
         {/* Fraud Trend - Stacked Bar Chart */}
         <div className="chart-card">
-          <h3>📈 Fraud Trend (by Month)</h3>
+          <h3>Fraud Trend (by Month)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={trendData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -155,7 +155,7 @@ function Dashboard({ claims, onSelectClaim }) {
 
       {/* Provider Statistics */}
       <div className="provider-stats">
-        <h3>🏢 Provider Analysis (Top 10)</h3>
+        <h3>Provider Analysis (Top 10)</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={topProviders}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -172,7 +172,7 @@ function Dashboard({ claims, onSelectClaim }) {
 
       {/* Filter & List */}
       <div className="claims-section">
-        <h3>📋 Claims List</h3>
+        <h3>Claims List</h3>
         <div className="filter-buttons">
           <button
             className={`filter-btn ${selectedFilter === 'all' ? 'active' : ''}`}
@@ -222,7 +222,7 @@ function Dashboard({ claims, onSelectClaim }) {
                 </span>
               </div>
               <div className="col-status">
-                {claim.is_fraud ? '⚠️ Fraud' : '✓ Safe'}
+                {claim.is_fraud ? 'Fraud' : 'Safe'}
               </div>
             </div>
           ))}
@@ -235,7 +235,7 @@ function Dashboard({ claims, onSelectClaim }) {
 function MetricCard({ title, value, subtitle, icon, color }) {
   return (
     <div className="metric-card" style={{ borderLeftColor: color }}>
-      <div className="metric-icon">{icon}</div>
+      {icon && <div className="metric-icon">{icon}</div>}
       <div className="metric-content">
         <div className="metric-title">{title}</div>
         <div className="metric-value">{value}</div>

@@ -3,38 +3,39 @@
 }
 
 .dashboard h2 {
-  color: #667eea;
+  color: var(--foreground);
   margin-bottom: 2rem;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 /* Metrics Grid */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
 .metric-card {
-  background: white;
-  border-radius: 0.8rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border-left: 4px solid #667eea;
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .metric-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-color: var(--ring);
 }
 
 .metric-icon {
-  font-size: 2.5rem;
+  font-size: 1.5rem;
+  color: var(--muted-foreground);
 }
 
 .metric-content {
@@ -42,23 +43,25 @@
 }
 
 .metric-title {
-  color: #999;
-  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
 }
 
 .metric-value {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #667eea;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
 }
 
 .metric-subtitle {
-  color: #999;
-  font-size: 0.85rem;
-  margin-top: 0.3rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 /* Charts Grid */
@@ -70,98 +73,101 @@
 }
 
 .chart-card {
-  background: white;
-  border-radius: 0.8rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .chart-card:hover {
-  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.15);
+  border-color: var(--ring);
 }
 
 .chart-card h3 {
-  color: #333;
+  color: var(--foreground);
   margin-bottom: 1.5rem;
-  font-size: 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 /* Custom Tooltip */
 .custom-tooltip {
-  background: rgba(0, 0, 0, 0.9);
-  color: white;
+  background-color: var(--popover);
+  color: var(--popover-foreground);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 12px;
-  border: 1px solid #667eea;
+  border: 1px solid var(--border);
 }
 
 /* Provider Stats */
 .provider-stats {
-  background: white;
-  border-radius: 0.8rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   margin-bottom: 2rem;
 }
 
 .provider-stats h3 {
-  color: #333;
+  color: var(--foreground);
   margin-bottom: 1.5rem;
-  font-size: 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 /* Claims Section */
 .claims-section {
-  background: white;
-  border-radius: 0.8rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .claims-section h3 {
-  color: #333;
+  color: var(--foreground);
   margin-bottom: 1.5rem;
-  font-size: 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 /* Filter Buttons */
 .filter-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
 }
 
 .filter-btn {
-  background: #f8f9fa;
-  border: 1px solid #e0e0e0;
-  color: #666;
-  padding: 8px 16px;
-  border-radius: 20px;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  padding: 6px 14px;
+  border-radius: var(--radius);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .filter-btn:hover {
-  border-color: #667eea;
-  color: #667eea;
-  background: #f0f4ff;
+  background-color: var(--secondary);
+  color: var(--foreground);
 }
 
 .filter-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-color: #667eea;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
 }
 
 /* Claims Table */
 .claims-table {
-  border: 1px solid #e0e0e0;
-  border-radius: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -169,45 +175,51 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 1rem;
-  background: #f8f9fa;
-  padding: 1rem;
+  background-color: var(--secondary);
+  padding: 0.75rem 1rem;
   font-weight: 600;
-  color: #666;
-  border-bottom: 2px solid #e0e0e0;
-  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .table-row {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 1rem;
-  padding: 1rem;
-  border-bottom: 1px solid #e0e0e0;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
   align-items: center;
   transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.table-row:last-child {
+  border-bottom: none;
 }
 
 .table-row:hover {
-  background: #f8f9fa;
-  transform: translateX(4px);
+  background-color: var(--secondary);
 }
 
 .table-row.fraud {
-  background: rgba(231, 76, 60, 0.05);
+  background-color: rgba(239, 68, 68, 0.03);
 }
 
 .table-row.fraud:hover {
-  background: rgba(231, 76, 60, 0.1);
+  background-color: rgba(239, 68, 68, 0.08);
 }
 
 .col-id {
   font-weight: 500;
-  color: #667eea;
+  color: var(--foreground);
   font-family: monospace;
 }
 
 .col-amount {
-  color: #333;
+  color: var(--foreground);
   font-weight: 500;
 }
 
@@ -216,39 +228,17 @@
   justify-content: flex-start;
 }
 
-.risk-badge {
-  padding: 4px 12px;
-  border-radius: 16px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.risk-badge.low {
-  background: #d4edda;
-  color: #155724;
-}
-
-.risk-badge.medium {
-  background: #fff3cd;
-  color: #856404;
-}
-
-.risk-badge.high {
-  background: #f8d7da;
-  color: #721c24;
-}
-
 .col-status {
-  text-align: center;
+  text-align: left;
   font-weight: 500;
+  color: var(--muted-foreground);
 }
 
 /* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;

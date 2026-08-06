@@ -103,7 +103,7 @@ const Fraud3DVisualization = () => {
   return (
     <div className="fraud-3d-container">
       <div className="fraud-3d-header">
-        <h3>🎯 3D Fraud Risk Visualization</h3>
+        <h3>3D Fraud Risk Visualization</h3>
         <p>Interactive 3D point cloud - Drag to rotate, scroll to zoom, right-drag to pan</p>
       </div>
       <div className="fraud-3d-canvas-container">
