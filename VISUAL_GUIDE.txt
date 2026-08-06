@@ -1,0 +1,250 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║          🔍 Insurance Fraud Detection System - Complete Visual Guide           ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 1️⃣  SETUP FLOW                                                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    source venv/bin/activate
+              ↓
+    cp .env.example .env
+              ↓
+    Add GEMINI_API_KEY to .env
+              ↓
+    pip install requirements
+              ↓
+    ✅ Environment Ready!
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 2️⃣  RUNNING THE SYSTEM                                                          │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    Terminal 1:                    Terminal 2:
+    $ python scripts/            $ cd frontend
+      start_api.py      ←→        $ npm start
+    
+    🌐 Backend                    🌐 Frontend
+    localhost:8000                localhost:3000
+    ├─ /health                    ├─ Dashboard
+    ├─ /docs                      ├─ Search
+    └─ /fraud-detection/*         └─ Analysis
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 3️⃣  FRONTEND NAVIGATION                                                         │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+                              🔍 Insurance Fraud Detection
+                                System v1.0
+
+    ┌──────────────┬──────────────┬──────────────┐
+    │   📊 DASH    │   🔍 SEARCH  │  🔎 ANALYSIS │
+    │  BOARD       │              │              │
+    └──────────────┴──────────────┴──────────────┘
+              ↓              ↓              ↓
+
+    DASHBOARD            SEARCH PAGE         ANALYSIS PAGE
+    ─────────            ───────────         ──────────────
+    • Stats Cards        • Search Input      • Risk Gauge
+    • Risk Chart         • Recent Claims     • Claim Info
+    • Trend Analysis     • Quick Filter      • SHAP Values
+    • Provider Table     • Browse All        • Risk Factors
+    • Claims Grid                           • Fraud Ring
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 4️⃣  DATA FLOW                                                                   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    Frontend React
+         ↓
+    ┌─────────────────────────┐
+    │  DummyData Generator    │ ← Generates 100 realistic claims
+    │  dummyData.js           │   with patterns & relationships
+    └─────────────────────────┘
+         ↓
+    ┌─────────────────────────┐
+    │  App.js State           │ ← Manages selected claim
+    │  (Claims Array)         │   and navigation
+    └─────────────────────────┘
+         ↓
+    ┌─────────────────────────┐
+    │  Components:            │
+    │  • Dashboard.js         │ ← Display statistics & charts
+    │  • FraudAnalysis.js     │ ← Show risk assessment
+    │  • ClaimDetails.js      │ ← Display claim info
+    │  • FraudRingViz.js      │ ← Show relationships
+    └─────────────────────────┘
+         ↓
+    ┌─────────────────────────┐
+    │  Backend API            │ ← Optional: Real data from server
+    │  (FastAPI)              │
+    └─────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 5️⃣  GEMINI AI INTEGRATION                                                       │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    User Claim
+         ↓
+    InvestigationAgent
+         ↓
+    ┌─────────────────────────────────────┐
+    │  Gemini 1.5 Flash API               │
+    │  (google.generativeai)              │
+    └─────────────────────────────────────┘
+         ↓
+    Analysis Result
+    ├─ Initial Assessment
+    ├─ Key Findings
+    ├─ Red Flags
+    ├─ Actions
+    └─ Risk Level
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 6️⃣  VISUALIZATIONS                                                              │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    📊 RISK DISTRIBUTION          📈 FRAUD TREND
+    ┌─────────────────────┐       ┌──────────────────────┐
+    │ ████████ LOW        │       │  Jul | Aug | Sep     │
+    │ ███ MEDIUM          │       │ ▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒      │
+    │ ██ HIGH             │       │ ░░░░░░░░░░░░░░░░░    │
+    └─────────────────────┘       └──────────────────────┘
+
+    🎯 RISK GAUGE                  📊 FEATURE IMPORTANCE
+    ┌─────────────────────┐       ┌──────────────────────┐
+    │       ◯             │       │ Claim Amount: ████   │
+    │      /│\            │       │ Provider: ███        │
+    │     / │ \           │       │ Claimant: ██         │
+    │   65% │  │           │       │ Service: █           │
+    │     \ │ /           │       └──────────────────────┘
+    │      \│/            │
+    │       ◯             │
+    └─────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 7️⃣  SAMPLE CLAIM WORKFLOW                                                       │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    1. Open Dashboard
+                ↓
+    2. See statistics and claims grid
+                ↓
+    3. Click on a claim card
+                ↓
+    4. View Analysis page
+                ↓
+    5. See risk gauge (0-100%)
+                ↓
+    6. Review risk factors
+                ↓
+    7. Check SHAP importance
+                ↓
+    8. See related claims
+                ↓
+    9. If Gemini enabled:
+       Ask AI for investigation
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 8️⃣  DUMMY DATA STATISTICS                                                       │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    Total Claims Simulated: 100
+    
+    Risk Distribution:
+    ├─ Low Risk:    ~60-70%
+    ├─ Medium Risk: ~15-25%
+    └─ High Risk:   ~10-15%
+    
+    Fraud Patterns:
+    ├─ Clean Claims:      ~85-90%
+    ├─ Suspicious Claims: ~5-10%
+    └─ Fraud Rings:       ~3-5%
+    
+    Sample Data:
+    ├─ Claim Amounts: $500 - $50,000
+    ├─ Claimants: 20 realistic names
+    ├─ Providers: 15+ service providers
+    └─ Relationships: Up to 5 related claims per ring
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 9️⃣  FILE STRUCTURE OVERVIEW                                                     │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    insurance-fraud-detection/
+    │
+    ├── frontend/                    [React Dashboard]
+    │   └── src/
+    │       ├── App.js              [Multi-page nav]
+    │       ├── App.css             [Styles]
+    │       ├── utils/
+    │       │   └── dummyData.js    [Data generator] ✨ NEW
+    │       └── components/
+    │           ├── Dashboard.js    [Overview] ✨ NEW
+    │           ├── FraudAnalysis.js [Risk viz]
+    │           └── ClaimDetails.js [Info display]
+    │
+    ├── api/                         [FastAPI Backend]
+    │   └── main.py                 [Endpoints]
+    │
+    ├── src/                         [Python Core]
+    │   ├── layer5_agent/
+    │   │   └── investigation_agent.py [Gemini AI] ✨ UPDATED
+    │   └── config.py               [Config] ✨ UPDATED
+    │
+    ├── scripts/
+    │   └── start_api.py            [Run server]
+    │
+    ├── requirements.txt            [Dependencies] ✨ UPDATED
+    ├── .env.example                [Config template] ✨ NEW
+    ├── SETUP_GUIDE.md              [Detailed guide] ✨ NEW
+    ├── QUICK_START.md              [3-min start] ✨ NEW
+    └── CHANGES_SUMMARY.md          [What changed] ✨ NEW
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 🔟 QUICK COMMANDS                                                               │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    # Setup
+    source venv/bin/activate
+    cp .env.example .env
+    pip install python-dotenv fastapi uvicorn pydantic google-generativeai
+    
+    # Run Backend
+    python scripts/start_api.py
+    
+    # Run Frontend
+    cd frontend && npm install && npm start
+    
+    # Test API
+    curl http://localhost:8000/health
+    
+    # View Dashboard
+    Open http://localhost:3000 in browser
+
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ ✨ STATUS: READY TO USE                                                         │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    ✅ Pip Error Fixed
+    ✅ Gemini API Integrated  
+    ✅ Interactive Frontend Complete
+    ✅ 100+ Dummy Claims Generated
+    ✅ Charts & Visualizations Added
+    ✅ Documentation Complete
+    ✅ Ready for Deployment
+
+                    🚀 Start with: QUICK_START.md
+                    📚 Learn more: SETUP_GUIDE.md
+                    🔍 What changed: CHANGES_SUMMARY.md
+
