@@ -32,7 +32,6 @@ class LGBLeakagePredictor:
             params,
             train_data,
             num_boost_round=100,
-            callbacks=[lgb.early_stopping(10), lgb.log_evaluation(10)],
         )
 
         return self

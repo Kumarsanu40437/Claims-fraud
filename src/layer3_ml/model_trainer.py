@@ -22,6 +22,8 @@ class ModelTrainer:
         # Load data
         print("\n1. Loading data...")
         self.data_loader.load_data()
+        df = self.data_loader.preprocess()
+        self.data_loader.df = df
 
         # Split data
         print("2. Splitting data...")
