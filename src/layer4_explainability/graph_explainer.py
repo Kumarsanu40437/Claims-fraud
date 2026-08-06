@@ -61,7 +61,9 @@ class GraphExplainer:
         try:
             import networkx as nx
 
-            all_paths = nx.all_simple_paths(graph, source, target, cutoff=length)
+            # Convert directed MultiGraph to undirected simple Graph to find simple paths
+            undirected_graph = graph.to_undirected()
+            all_paths = nx.all_simple_paths(undirected_graph, source, target, cutoff=length)
             return next(all_paths)
         except:
             return None

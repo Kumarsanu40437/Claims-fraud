@@ -57,6 +57,7 @@ class GraphBuilder:
                 address_node,
                 relation="located_at",
                 claim_id=claim["claim_id"],
+                is_fraud=claim["is_fraud"],
             )
             self.graph.add_edge(
                 adjuster_node,
@@ -80,13 +81,25 @@ class GraphBuilder:
             if "claimant" in node:
                 fraud_ring.add(node)
 
-            for neighbor in self.graph.neighbors(node):
-                edge_data = self.graph.get_edge_data(node, neighbor)
+            # Retrieve neighbors bidirectionally because self.graph is a MultiDiGraph
+            successors = list(self.graph.successors(node)) if self.graph.has_node(node) else []
+            predecessors = list(self.graph.predecessors(node)) if self.graph.has_node(node) else []
+            all_neighbors = list(set(successors + predecessors))
+
+            for neighbor in all_neighbors:
+                # Try getting edge data in both directions
+                edge_data = self.graph.get_edge_data(node, neighbor) or self.graph.get_edge_data(neighbor, node)
+                if not edge_data:
+                    continue
+                
                 if isinstance(edge_data, dict):
-                    is_fraud = edge_data.get("is_fraud", 0)
+                    # MultiDiGraph returns dict of dicts, but if we queried a fallback it might be a single dict
+                    if "is_fraud" in edge_data:
+                        is_fraud = edge_data.get("is_fraud", 0)
+                    else:
+                        is_fraud = any(d.get("is_fraud", 0) for d in edge_data.values() if isinstance(d, dict))
                 else:
-                    # MultiDiGraph returns dict of dicts
-                    is_fraud = any(d.get("is_fraud", 0) for d in edge_data.values())
+                    is_fraud = 0
 
                 if is_fraud:
                     dfs(neighbor, depth + 1, max_depth)
@@ -97,15 +110,31 @@ class GraphBuilder:
     def get_entity_neighbors(self, entity_node, relation_type=None):
         """Get neighbors of an entity, optionally filtered by relation type"""
         neighbors = []
-        for neighbor in self.graph.neighbors(entity_node):
+        if not self.graph.has_node(entity_node):
+            return neighbors
+            
+        # Check outgoing edges (successors)
+        for neighbor in self.graph.successors(entity_node):
             edge_data = self.graph.get_edge_data(entity_node, neighbor)
             if isinstance(edge_data, dict):
-                # MultiDiGraph
                 for edge_key, attrs in edge_data.items():
-                    if relation_type is None or attrs.get("relation") == relation_type:
-                        neighbors.append((neighbor, attrs))
+                    if isinstance(attrs, dict):
+                        if relation_type is None or attrs.get("relation") == relation_type:
+                            neighbors.append((neighbor, attrs))
             else:
                 neighbors.append((neighbor, edge_data))
+                
+        # Check incoming edges (predecessors)
+        for neighbor in self.graph.predecessors(entity_node):
+            edge_data = self.graph.get_edge_data(neighbor, entity_node)
+            if isinstance(edge_data, dict):
+                for edge_key, attrs in edge_data.items():
+                    if isinstance(attrs, dict):
+                        if relation_type is None or attrs.get("relation") == relation_type:
+                            neighbors.append((neighbor, attrs))
+            else:
+                neighbors.append((neighbor, edge_data))
+                
         return neighbors
 
     def get_statistics(self):

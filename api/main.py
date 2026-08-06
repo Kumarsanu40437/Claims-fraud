@@ -127,14 +127,33 @@ async def analyze_claim(claim_id: str):
 
 @app.get("/api/claims")
 async def get_all_claims():
-    """Get all claims in the pipeline database"""
+    """Get all claims in the pipeline database with a rich mixture of fraud and rings"""
     try:
         df = pipeline.df
         if df is None:
             return []
         
-        # Return last 100 claims so new ones show up first
-        records = df.tail(100).to_dict(orient="records")
+        # 1. Get newly added claims (index >= 10000)
+        new_claims_df = df[df.index >= 10000]
+        
+        # 2. Get claims with actual fraud rings
+        ring_claims_df = df[(df['fraud_ring_id'] != -1) & (df['fraud_ring_id'].notna())]
+        
+        # 3. Get other fraud claims
+        fraud_claims_df = df[(df['is_fraud'] == 1) & (df['fraud_ring_id'] == -1)]
+        
+        # 4. Get safe claims
+        safe_claims_df = df[df['is_fraud'] == 0]
+        
+        # Combine to build a balanced dataset of ~150 claims for the dashboard
+        combined_df = pd.concat([
+            new_claims_df,
+            ring_claims_df.head(40),
+            fraud_claims_df.head(40),
+            safe_claims_df.head(70)
+        ]).drop_duplicates(subset=['claim_id'])
+        
+        records = combined_df.to_dict(orient="records")
         formatted_records = []
         for r in records:
             is_fraud = bool(r.get("is_fraud", False))
@@ -153,7 +172,13 @@ async def get_all_claims():
                 "service_provider": r.get("service_provider"),
                 "claim_date": r.get("claim_date", "2026-08-06")
             })
-        return formatted_records[::-1]
+            
+        # Put newly added claims at the very front of the list so they display first
+        new_ids = set(new_claims_df['claim_id'].tolist())
+        new_formatted = [f for f in formatted_records if f['claim_id'] in new_ids]
+        old_formatted = [f for f in formatted_records if f['claim_id'] not in new_ids]
+        
+        return new_formatted + old_formatted
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

@@ -44,7 +44,11 @@ function App() {
     setError('');
     try {
       const response = await axios.post(`${process.env.REACT_APP_API_URL || 'http://localhost:8000'}/fraud-detection/analyze?claim_id=${claimId.trim()}`);
-      setAnalysis(response.data);
+      const claim = allClaims.find(c => c.claim_id.toLowerCase() === claimId.trim().toLowerCase());
+      setAnalysis({
+        ...claim,
+        ...response.data
+      });
       setCurrentPage('analysis');
     } catch (err) {
       // Fallback to finding in local state if API fails
@@ -60,10 +64,24 @@ function App() {
     }
   };
 
-  const handleSelectClaim = (claim) => {
-    setAnalysis(claim);
+  const handleSelectClaim = async (claim) => {
     setClaimId(claim.claim_id);
-    setCurrentPage('analysis');
+    setLoading(true);
+    setError('');
+    try {
+      const response = await axios.post(`${process.env.REACT_APP_API_URL || 'http://localhost:8000'}/fraud-detection/analyze?claim_id=${claim.claim_id}`);
+      setAnalysis({
+        ...claim,
+        ...response.data
+      });
+      setCurrentPage('analysis');
+    } catch (err) {
+      console.error("Error fetching claim details from API, using fallback:", err);
+      setAnalysis(claim);
+      setCurrentPage('analysis');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
