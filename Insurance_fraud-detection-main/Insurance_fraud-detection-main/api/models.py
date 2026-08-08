@@ -1,0 +1,51 @@
+"""Pydantic models for API"""
+from pydantic import BaseModel
+from typing import Optional, List
+
+
+class ClaimRequest(BaseModel):
+    """Request model for claim analysis"""
+
+    claim_id: str
+    claimant_name: str
+    claim_amount: float
+    claim_type: str = "AUTO"
+    service_provider: str
+    provider_address: str
+    doctor_name: Optional[str] = None
+    adjuster_id: str
+
+
+class ClaimResponse(BaseModel):
+    """Response model for claim analysis"""
+
+    claim_id: str
+    fraud_risk: float
+    fraud_ring_detected: bool
+    ring_size: int
+    related_claims: List[str]
+    leakage_amount: float
+    recommendation: str
+    explanation: Optional[str] = None
+
+
+class InvestigationRequest(BaseModel):
+    """Request to start investigation"""
+
+    claim_id: str
+    include_related_claims: bool = True
+
+
+class InvestigationMessage(BaseModel):
+    """Investigation chat message"""
+
+    question: str
+    session_id: str
+
+
+class HealthResponse(BaseModel):
+    """Health check response"""
+
+    status: str
+    version: str
+    models_loaded: bool
